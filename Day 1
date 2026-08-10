@@ -1,0 +1,620 @@
+# Day 1 — MongoDB Introduction
+
+## 1. Prerequisites
+
+Before learning MongoDB, you should have basic knowledge of **OOP (Object-Oriented Programming)** and data structures in at least one programming language.
+
+You can use:
+
+* C++
+* Java
+* Python
+* JavaScript
+
+For MongoDB, the following concepts are especially useful:
+
+* Objects
+* Classes
+* Key-value pairs
+* Arrays
+* Nested objects
+* Dictionaries in Python
+* Objects in JavaScript
+
+For example, in JavaScript:
+
+```javascript
+const student = {
+    name: "Mohan",
+    age: 20,
+    department: "IT"
+};
+```
+
+This structure is very similar to the way MongoDB documents are represented.
+
+---
+
+# 2. What is MongoDB?
+
+**MongoDB is a popular NoSQL, document-oriented database used to store and manage data.**
+
+Traditional SQL databases generally organize data into:
+
+```text
+Database
+   ↓
+Tables
+   ↓
+Rows
+   ↓
+Columns
+```
+
+MongoDB uses:
+
+```text
+Database
+   ↓
+Collections
+   ↓
+Documents
+   ↓
+Fields
+```
+
+
+database  ->   database
+Row       ->    documents
+table     ->    collections
+colums    ->   fields
+
+The biggest difference is the way data is modeled and stored.
+
+---
+
+# 3. SQL Database
+
+In a relational database such as MySQL or SQL Server, data is stored in tables.
+
+Example:
+
+### Students Table
+
+| ID | Name  | Age | Department |
+| -: | ----- | --: | ---------- |
+|  1 | Mohan |  21 | IT         |
+|  2 | saber  |  22 | It        |
+|  3 | jawa |  21 | IT        |
+
+The table has a defined structure:
+
+```text
+ID → Integer
+Name → String
+Age → Integer
+Department → String
+```
+
+The structure is generally defined through a schema before inserting data.
+
+---
+
+# 4. MongoDB Database
+
+MongoDB stores data as **documents** inside collections.
+
+Example:
+
+```javascript
+{
+    name: "Mohan",
+    age: 21,
+    department: "IT"
+}
+```
+
+collection is nothing but Table
+
+Another document can contain additional fields:
+
+```javascript
+{
+    name: "Arun",
+    age: 22,
+    department: "CSE",
+    skills: ["Java", "MongoDB"]
+}
+
+```
+
+This demonstrates MongoDB's flexible document model.
+
+we can store Nested Documents in Collections
+
+MongoDB does not require every document in a collection to contain exactly the same fields.
+
+---
+
+# 5. What is NoSQL?
+
+NoSQL is commonly expanded as **"Not Only SQL."**
+
+NoSQL databases use data models other than the traditional relational table model.
+
+Common types include:
+
+```text
+NoSQL
+ │
+ ├── Document
+ ├── Key-Value
+ ├── Wide-Column
+ └── Graph
+```
+
+MongoDB is a **Document Database**.
+
+---
+
+# 6. Why MongoDB?
+
+MongoDB is popular because it provides:
+
+* Flexible document structure
+* Rich querying
+* Powerful aggregation
+* Horizontal scalability
+* Support for nested documents
+* Support for arrays
+* High availability through replication
+* Integration with modern application stacks
+
+It is commonly used in web applications, APIs, content management systems, analytics applications, and many other software systems.
+
+---
+
+# 7. JSON
+
+Before understanding MongoDB documents, you should understand JSON.
+
+JSON stands for:
+
+> **JavaScript Object Notation**
+
+Example:
+
+```json
+{
+    "name": "Mohan",
+    "age": 21,
+    "department": "IT"
+}
+```
+
+JSON represents data using key-value pairs.
+
+```text
+"name"       → "Mohan"
+"age"        → 21
+"department" → "IT"
+```
+
+---
+
+# 8. BSON
+
+MongoDB uses **BSON** to represent documents internally.
+
+BSON stands for:
+
+> **Binary JSON**
+
+BSON is a binary-encoded representation of JSON-like documents.
+
+MongoDB documents look similar to JSON when we work with them:
+
+```javascript
+{
+    name: "Mohan",
+    age: 21,
+    department: "IT"
+}
+```
+
+But internally MongoDB uses BSON.
+
+### Why BSON?
+
+BSON supports additional data types that are useful in databases.
+
+For example:
+
+* ObjectId
+* Date
+* Binary data
+* 32-bit integers
+* 64-bit integers
+* Decimal128
+
+Therefore:
+
+```text
+JSON
+ ↓
+Text-based data format
+
+BSON
+ ↓
+Binary-encoded JSON-like format
+ ↓
+Used internally by MongoDB
+```
+
+### Important
+
+Do not think:
+
+```text
+BSON = JSON + binary
+```
+
+A better understanding is:
+
+**BSON is a binary-encoded, JSON-like document format with additional data types.**
+
+---
+
+# 9. JSON vs BSON
+
+| JSON                            | BSON                                 |
+| ------------------------------- | ------------------------------------ |
+| Text-based                      | Binary-encoded                       |
+| Human-readable                  | Designed for machine processing      |
+| Commonly used for data exchange | Used internally by MongoDB           |
+| Fewer data types                | Supports additional BSON types       |
+| Lightweight text representation | Contains type and length information |
+
+---
+
+# 10. MongoDB Document
+
+A **document** is the basic unit of data in MongoDB.
+
+Example:
+
+```javascript
+{
+    name: "Mohan",
+    age: 21,
+    department: "IT",
+    skills: ["C++", "Java", "MongoDB"]
+}
+```
+
+The document contains fields:
+
+```text
+name
+age
+department
+skills
+```
+
+Each field has a value.
+
+```text
+name        → "Mohan"
+age         → 21
+department  → "IT"
+skills      → ["C++", "Java", "MongoDB"]
+```
+
+---
+
+# 11. Nested Documents
+
+MongoDB documents can contain other documents.
+
+Example:
+
+```javascript
+{
+    name: "Mohan",
+    age: 21,
+    address: {
+        city: "Madurai",
+        state: "Tamil Nadu"
+    }
+}
+```
+
+Here:
+
+```text
+Student Document
+       │
+       ├── name
+       ├── age
+       └── address
+              │
+              ├── city
+              └── state
+```
+
+The `address` field contains another document.
+
+This is called an **embedded document**.
+
+---
+
+# 12. Arrays
+
+MongoDB documents can also contain arrays.
+
+Example:
+
+```javascript
+{
+    name: "Mohan",
+    skills: [
+        "C++",
+        "Java",
+        "MongoDB",
+        "React"
+    ]
+}
+```
+
+MongoDB provides operators for querying and modifying array data.
+
+We will learn these in later days.
+
+---
+
+# 13. SQL vs MongoDB
+
+The basic mapping is:
+
+| SQL         | MongoDB    |
+| ----------- | ---------- |
+| Database    | Database   |
+| Table       | Collection |
+| Row         | Document   |
+| Column      | Field      |
+| Primary Key | `_id`      |
+
+Example:
+
+### SQL
+
+```text
+students table
+
+ID | Name  | Age
+1  | Mohan | 21
+2  | Arun  | 22
+```
+
+### MongoDB
+
+```javascript
+{
+    _id: 1,
+    name: "Mohan",
+    age: 21
+}
+```
+
+```javascript
+{
+    _id: 2,
+    name: "Arun",
+    age: 22
+}
+```
+
+---
+
+# 14. Normalization vs MongoDB Data Modeling
+
+In relational databases, **normalization** is used to organize data and reduce unnecessary duplication.
+
+For example, related information can be separated into multiple tables.
+
+```text
+Students
+   ↓
+Department
+   ↓
+Department Details
+```
+
+MongoDB provides two major approaches for related data:
+
+```text
+MongoDB Data Modeling
+        │
+        ├── Embedding
+        │
+        └── Referencing
+```
+
+### Embedding
+
+Related data can be stored inside the same document.
+
+```javascript
+{
+    name: "Mohan",
+    department: {
+        name: "IT",
+        building: "Block A"
+    }
+}
+```
+
+### Referencing
+
+Related data can be stored separately and connected using references.
+
+The choice between embedding and referencing depends on the application's data access patterns.
+
+---
+
+# 15. MongoDB Structure
+
+Remember this hierarchy:
+
+```text
+MongoDB
+   │
+   └── Database
+          │
+          └── Collection
+                 │
+                 ├── Document
+                 ├── Document
+                 └── Document
+```
+
+Example:
+
+```text
+CollegeDB
+   │
+   └── students
+          │
+          ├── Student 1
+          ├── Student 2
+          └── Student 3
+```
+
+Where:
+
+```text
+CollegeDB
+    ↓
+Database
+
+students
+    ↓
+Collection
+
+Student 1
+    ↓
+Document
+```
+
+---
+
+# 16. Key Points to Remember
+
+```text
+MongoDB
+   ↓
+NoSQL Database
+   ↓
+Document-oriented
+   ↓
+Database
+   ↓
+Collection
+   ↓
+Document
+   ↓
+Fields
+```
+
+Remember these five terms:
+
+1. **Database** — contains collections
+2. **Collection** — contains documents
+3. **Document** — contains fields
+4. **Field** — key-value pair
+5. **BSON** — binary-encoded format used internally by MongoDB
+
+---
+
+# Day 1 Practice
+
+### Question 1
+
+What is MongoDB?
+
+### Question 2
+
+What does NoSQL mean?
+
+### Question 3
+
+What is the difference between SQL and MongoDB?
+
+### Question 4
+
+What is a document?
+
+### Question 5
+
+What is a collection?
+
+### Question 6
+
+What is BSON?
+
+### Question 7
+
+What is the difference between JSON and BSON?
+
+### Question 8
+
+What is an embedded document?
+
+### Question 9
+
+What is the difference between embedding and referencing?
+
+### Question 10
+
+Map the following:
+
+```text
+SQL Database → ?
+SQL Table    → ?
+SQL Row      → ?
+SQL Column   → ?
+```
+
+---
+
+# Day 1 Summary
+
+MongoDB is a **NoSQL, document-oriented database**.
+
+Instead of storing data primarily in tables and rows, MongoDB stores data as **documents inside collections**.
+
+Documents use a JSON-like structure and are represented internally using **BSON**.
+
+The core structure is:
+
+```text
+Database
+   ↓
+Collection
+   ↓
+Document
+   ↓
+Field
+```
+
+The main idea of Day 1 is to understand **how MongoDB represents and organizes data** before learning MongoDB commands.
+
+
+Glimpse of Day2
+
+Link for mongoDb compass
+it is Workspace to manage database
+for windows 
+
+
+https://downloads.mongodb.com/compass/mongosh-2.9.2-win32-x64.zip
