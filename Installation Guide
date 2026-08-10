@@ -1,0 +1,459 @@
+# MongoDB Installation Guide — Windows
+
+## 1. What We Need
+
+To work with MongoDB locally, we mainly need:
+
+### MongoDB Community Server
+
+The actual MongoDB database server.
+
+It runs in the background and listens for connections, normally on:
+
+```text
+mongodb://127.0.0.1:27017
+```
+
+### MongoDB Shell — `mongosh`
+
+A command-line tool used to communicate with MongoDB.
+
+Example:
+
+```bash
+mongosh
+```
+
+### MongoDB Compass
+
+A graphical interface for MongoDB.
+
+Instead of using only commands, Compass allows us to visually work with:
+
+* Databases
+* Collections
+* Documents
+* Queries
+* Aggregations
+* Indexes
+
+---
+
+# 2. Download MongoDB
+
+Go to the official MongoDB Community Server download page:
+
+[MongoDB Community Server](https://www.mongodb.com/try/download/community?utm_source=chatgpt.com)
+
+Select:
+
+```text
+Version: Current Stable Version
+Platform: Windows
+Package: MSI
+```
+
+Download the installer.
+
+---
+
+# 3. Install MongoDB
+
+Open the downloaded `.msi` file.
+
+The installation wizard will appear.
+
+### Step 1 — Setup
+
+Click:
+
+```text
+Next
+```
+
+### Step 2 — License Agreement
+
+Accept the license agreement.
+
+Click:
+
+```text
+Next
+```
+
+### Step 3 — Setup Type
+
+Choose:
+
+```text
+Complete
+```
+
+This installs the required MongoDB components.
+
+Click:
+
+```text
+Next
+```
+
+---
+
+# 4. Configure MongoDB as a Windows Service
+
+During installation, you will see an option similar to:
+
+```text
+Install MongoD as a Service
+```
+
+Keep this enabled.
+
+The default service configuration is normally sufficient.
+
+You may see:
+
+```text
+Service Name:
+MongoDB
+```
+
+Keep the default settings unless you have a specific reason to change them.
+
+Click:
+
+```text
+Next
+```
+
+---
+
+# 5. Install MongoDB Compass
+
+The installer may provide an option to install:
+
+```text
+MongoDB Compass
+```
+
+Keep it selected if you want the graphical interface.
+
+Then click:
+
+```text
+Next
+Install
+```
+
+Wait for the installation to finish.
+
+---
+
+# 6. Verify MongoDB Installation
+
+Open **Command Prompt**.
+
+Run:
+
+```bash
+mongosh
+```
+
+If MongoDB is running correctly, you should see something similar to:
+
+```text
+Current Mongosh Log ID: ...
+Connecting to: mongodb://127.0.0.1:27017/...
+Using MongoDB: ...
+Using Mongosh: ...
+```
+
+You should then get a prompt similar to:
+
+```text
+test>
+```
+
+This means `mongosh` successfully connected to MongoDB.
+
+---
+
+# 7. Important: `mongosh` vs MongoDB Server
+
+These are two different things.
+
+```text
+MongoDB Server
+       ↓
+Stores and manages your data
+
+mongosh
+       ↓
+Command-line tool
+       ↓
+Connects to MongoDB Server
+```
+
+Therefore, installing `mongosh` alone does **not** mean the MongoDB database server is running.
+
+---
+
+# 8. Check MongoDB Service
+
+Open Command Prompt and run:
+
+```cmd
+sc query MongoDB
+```
+
+If the service is running, you should see:
+
+```text
+STATE : 4  RUNNING
+```
+
+You can also check through Windows:
+
+```text
+Win + R
+   ↓
+services.msc
+   ↓
+MongoDB Server
+```
+
+The status should be:
+
+```text
+Running
+```
+
+---
+
+# 9. Start MongoDB Service
+
+If MongoDB is installed as a Windows service but is stopped:
+
+```cmd
+net start MongoDB
+```
+
+You should get a message indicating that the MongoDB service was started successfully.
+
+Then run:
+
+```bash
+mongosh
+```
+
+---
+
+# 10. Stop MongoDB Service
+
+To stop the MongoDB service:
+
+```cmd
+net stop MongoDB
+```
+
+This stops the MongoDB server.
+
+---
+
+# 11. Connect Using MongoDB Shell
+
+Once MongoDB is running:
+
+```bash
+mongosh
+```
+
+By default, `mongosh` connects to:
+
+```text
+mongodb://127.0.0.1:27017
+```
+
+You can also explicitly specify the connection string:
+
+```bash
+mongosh "mongodb://127.0.0.1:27017"
+```
+
+---
+
+# 12. Test MongoDB
+
+After entering `mongosh`, run:
+
+```javascript
+show dbs
+```
+
+You may see databases such as:
+
+```text
+admin
+config
+local
+```
+
+Now create/use a database:
+
+```javascript
+use college
+```
+
+You should see:
+
+```text
+switched to db college
+```
+
+Create a collection:
+
+```javascript
+db.createCollection("students")
+```
+
+Insert a document:
+
+```javascript
+db.students.insertOne({
+    name: "Mohan",
+    age: 21,
+    department: "IT"
+})
+```
+
+Read the document:
+
+```javascript
+db.students.find()
+```
+
+If the document appears, your MongoDB installation is working correctly.
+
+---
+
+# 13. MongoDB Compass
+
+Open **MongoDB Compass**.
+
+Use this connection string:
+
+```text
+mongodb://127.0.0.1:27017
+```
+
+Click:
+
+```text
+Connect
+```
+
+You should be able to see your MongoDB databases.
+
+For example:
+
+```text
+Databases
+│
+├── admin
+├── config
+├── local
+└── college
+      └── students
+```
+
+---
+
+# 14. Common Installation Problem
+
+## Error
+
+```text
+MongoNetworkError:
+connect ECONNREFUSED 127.0.0.1:27017
+```
+
+This generally means that `mongosh` cannot connect to a MongoDB server at that address.
+
+Check the MongoDB service:
+
+```cmd
+sc query MongoDB
+```
+
+If it is stopped, start it:
+
+```cmd
+net start MongoDB
+```
+
+Then try:
+
+```bash
+mongosh
+```
+
+Again.
+
+---
+
+# 15. Installation Checklist
+
+Before moving to the next lesson, verify:
+
+```text
+[ ] MongoDB Community Server installed
+[ ] MongoDB service running
+[ ] mongosh installed
+[ ] mongosh connects successfully
+[ ] MongoDB Compass installed
+[ ] Compass connects successfully
+[ ] Test database created
+[ ] Test collection created
+[ ] Test document inserted
+[ ] Test document retrieved
+```
+
+---
+
+# Day 1 Practical Task
+
+Run these commands in `mongosh`:
+
+```javascript
+show dbs
+
+use mongodb_course
+
+db.createCollection("students")
+
+db.students.insertOne({
+    name: "Mohan",
+    age: 21,
+    department: "IT"
+})
+
+db.students.find()
+```
+
+Expected flow:
+
+```text
+MongoDB Server
+      ↓
+mongosh
+      ↓
+mongodb_course
+      ↓
+students
+      ↓
+Document
+      ↓
+{name: "Mohan", age: 21, department: "IT"}
+```
+
+Once this works, the MongoDB environment is ready for the CRUD lessons.
