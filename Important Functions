@@ -1,0 +1,558 @@
+MONGODB IMPORTANT FUNCTIONS WITH EXAMPLES
+
+
+these are the important function. hence mongodb is  object based it can also uses function like programming languages ,
+i have attached the function and aggregations projections accumulations and lookup below 
+
+
+INSERT:
+insertOne()
+→ Insert one document
+db.student.insertOne({name:"Mohan",age:20,cgpa:8.5})
+
+insertMany()
+→ Insert multiple documents
+db.student.insertMany([
+  {name:"Mohan",age:20,cgpa:8.5},
+  {name:"Jawahar",age:21,cgpa:8.0}
+])
+
+
+FIND:
+find()
+→ Find all documents
+db.student.find()
+
+findOne()
+→ Find first matching document
+db.student.findOne({name:"Mohan"})
+
+find(query, projection)
+→ Query + select fields
+db.student.find({age:20},{name:1,cgpa:1,_id:0})
+
+
+COMPARISON OPERATORS:
+
+$gt
+→ Greater than
+db.student.find({age:{$gt:18}})
+
+$gte
+→ Greater than or equal
+db.student.find({age:{$gte:18}})
+
+$lt
+→ Less than
+db.student.find({age:{$lt:25}})
+
+$lte
+→ Less than or equal
+db.student.find({age:{$lte:25}})
+
+$eq
+→ Equal
+db.student.find({age:{$eq:20}})
+
+$ne
+→ Not equal
+db.student.find({age:{$ne:20}})
+
+$in
+→ Matches any value
+db.student.find({age:{$in:[18,20,22]}})
+
+$nin
+→ Does not match given values
+db.student.find({age:{$nin:[18,20]}})
+
+
+LOGICAL OPERATORS:
+
+$and
+→ All conditions must be true
+db.student.find({
+  $and:[
+    {age:{$gt:18}},
+    {cgpa:{$gte:8}}
+  ]
+})
+
+$or
+→ At least one condition must be true
+db.student.find({
+  $or:[
+    {age:18},
+    {cgpa:{$gte:9}}
+  ]
+})
+
+$not
+→ Reverse a condition
+db.student.find({
+  age:{$not:{$gt:18}}
+})
+
+$nor
+→ None of the conditions should be true
+db.student.find({
+  $nor:[
+    {age:18},
+    {cgpa:{$gte:9}}
+  ]
+})
+
+
+UPDATE:
+
+updateOne()
+→ Update first matching document
+db.student.updateOne(
+  {name:"Mohan"},
+  {$set:{age:21}}
+)
+
+updateMany()
+→ Update all matching documents
+db.student.updateMany(
+  {age:{$gt:18}},
+  {$inc:{cgpa:0.5}}
+)
+
+
+UPDATE OPERATORS:
+
+$set
+→ Add/change a field
+db.student.updateOne(
+  {name:"Mohan"},
+  {$set:{age:21}}
+)
+
+$unset
+→ Remove a field
+db.student.updateOne(
+  {name:"Mohan"},
+  {$unset:{age:""}}
+)
+
+$inc
+→ Increase/decrease numeric value
+db.student.updateOne(
+  {name:"Mohan"},
+  {$inc:{cgpa:1}}
+)
+
+Decrease:
+db.student.updateOne(
+  {name:"Mohan"},
+  {$inc:{cgpa:-1}}
+)
+
+$push
+→ Add element to an array
+db.student.updateOne(
+  {name:"Mohan"},
+  {$push:{skills:"MongoDB"}}
+)
+
+$pop
+→ Remove first/last element from array
+db.student.updateOne(
+  {name:"Mohan"},
+  {$pop:{skills:1}}
+)
+1  → remove last
+-1 → remove first
+
+$pull
+→ Remove matching element
+db.student.updateOne(
+  {name:"Mohan"},
+  {$pull:{skills:"MongoDB"}}
+)
+
+$addToSet
+→ Add only if element doesn't already exist
+db.student.updateOne(
+  {name:"Mohan"},
+  {$addToSet:{skills:"MongoDB"}}
+)
+
+
+DELETE:
+
+deleteOne()
+→ Delete first matching document
+db.student.deleteOne({name:"Mohan"})
+
+deleteMany()
+→ Delete all matching documents
+db.student.deleteMany({age:{$lt:18}})
+
+
+SORT:
+
+Ascending:
+db.student.find().sort({age:1})
+
+Descending:
+db.student.find().sort({age:-1})
+
+Multiple fields:
+db.student.find().sort({
+  age:1,
+  cgpa:-1
+})
+
+
+PROJECTION:
+
+Include:
+db.student.find(
+  {},
+  {name:1,cgpa:1}
+)
+
+Exclude:
+db.student.find(
+  {},
+  {age:0}
+)
+
+Exclude _id:
+db.student.find(
+  {},
+  {name:1,cgpa:1,_id:0}
+)
+
+
+LIMIT:
+
+→ Return only specified number of documents
+db.student.find().limit(5)
+
+
+SKIP:
+
+→ Skip specified number of documents
+db.student.find().skip(5)
+
+
+COUNT:
+
+→ Count documents
+db.student.countDocuments()
+
+With condition:
+db.student.countDocuments({
+  age:{$gte:18}
+})
+
+
+$exists:
+
+→ Check whether field exists
+
+db.student.find({
+  cgpa:{$exists:true}
+})
+
+
+$regex:
+
+→ Pattern matching
+
+Names starting with M:
+db.student.find({
+  name:{$regex:"^M"}
+})
+
+Case-insensitive:
+db.student.find({
+  name:{$regex:"mohan",$options:"i"}
+})
+
+
+==================================================
+AGGREGATION
+==================================================
+
+aggregate()
+→ Used for filtering, grouping, calculations, sorting, joining, etc.
+
+Basic:
+db.student.aggregate([
+  {$match:{age:{$gte:18}}}
+])
+
+
+$match
+→ Filter documents
+
+db.student.aggregate([
+  {$match:{age:{$gte:18}}}
+])
+
+
+$group
+→ Group documents
+
+db.student.aggregate([
+  {$group:{
+    _id:"$department",
+    total:{$sum:1}
+  }}
+])
+
+Example result:
+CS → 10
+IT → 15
+
+
+$sum
+→ Calculate sum
+
+db.student.aggregate([
+  {$group:{
+    _id:null,
+    totalAge:{$sum:"$age"}
+  }}
+])
+
+
+$avg
+→ Calculate average
+
+db.student.aggregate([
+  {$group:{
+    _id:null,
+    averageCgpa:{$avg:"$cgpa"}
+  }}
+])
+
+
+$max
+→ Find maximum
+
+db.student.aggregate([
+  {$group:{
+    _id:null,
+    highestCgpa:{$max:"$cgpa"}
+  }}
+])
+
+
+$min
+→ Find minimum
+
+db.student.aggregate([
+  {$group:{
+    _id:null,
+    lowestCgpa:{$min:"$cgpa"}
+  }}
+])
+
+
+$project
+→ Select/create fields
+
+db.student.aggregate([
+  {$project:{
+    name:1,
+    cgpa:1,
+    _id:0
+  }}
+])
+
+
+$sort
+→ Sort aggregation result
+
+db.student.aggregate([
+  {$sort:{cgpa:-1}}
+])
+
+
+$limit
+→ Limit aggregation result
+
+db.student.aggregate([
+  {$sort:{cgpa:-1}},
+  {$limit:3}
+])
+
+
+$skip
+→ Skip aggregation results
+
+db.student.aggregate([
+  {$skip:5}
+])
+
+
+$count
+→ Count aggregation results
+
+db.student.aggregate([
+  {$match:{age:{$gte:18}}},
+  {$count:"totalStudents"}
+])
+
+
+$addFields
+→ Add a calculated/new field
+
+db.student.aggregate([
+  {$addFields:{
+    passed:{$gte:["$cgpa",5]}
+  }}
+])
+
+
+$unwind
+→ Convert array elements into separate documents
+
+Example:
+{
+  name:"Mohan",
+  skills:["C++","Java","MongoDB"]
+}
+
+Query:
+db.student.aggregate([
+  {$unwind:"$skills"}
+])
+
+Result:
+Mohan → C++
+Mohan → Java
+Mohan → MongoDB
+
+
+$lookup
+→ Join two collections
+
+db.student.aggregate([
+  {$lookup:{
+    from:"department",
+    localField:"departmentId",
+    foreignField:"_id",
+    as:"departmentDetails"
+  }}
+])
+
+
+$first
+→ First value in group
+
+db.student.aggregate([
+  {$group:{
+    _id:"$department",
+    firstStudent:{$first:"$name"}
+  }}
+])
+
+
+$last
+→ Last value in group
+
+db.student.aggregate([
+  {$group:{
+    _id:"$department",
+    lastStudent:{$last:"$name"}
+  }}
+])
+
+
+==================================================
+VERY IMPORTANT COMBINATION
+==================================================
+
+Find students above 18,
+sort by CGPA,
+and get top 3:
+
+db.student.aggregate([
+  {$match:{age:{$gt:18}}},
+  {$sort:{cgpa:-1}},
+  {$limit:3}
+])
+
+
+Find average CGPA by department:
+
+db.student.aggregate([
+  {$group:{
+    _id:"$department",
+    averageCgpa:{$avg:"$cgpa"}
+  }}
+])
+
+
+Find highest CGPA in each department:
+
+db.student.aggregate([
+  {$group:{
+    _id:"$department",
+    highestCgpa:{$max:"$cgpa"}
+  }}
+])
+
+
+Count students in each department:
+
+db.student.aggregate([
+  {$group:{
+    _id:"$department",
+    totalStudents:{$sum:1}
+  }}
+])
+
+
+TOP PRIORITY TO MEMORIZE:
+
+CRUD:
+insertOne()
+insertMany()
+find()
+findOne()
+updateOne()
+updateMany()
+deleteOne()
+deleteMany()
+
+OPERATORS:
+$gt $gte $lt $lte $eq $ne $in $nin
+$and $or $not $nor
+$set $unset $inc
+$push $pop $pull $addToSet
+
+QUERY:
+sort()
+limit()
+skip()
+countDocuments()
+$exists
+$regex
+
+AGGREGATION:
+aggregate()
+$match
+$group
+$project
+$sort
+$limit
+$skip
+$count
+$addFields
+$unwind
+$lookup
+
+ACCUMULATORS:
+$sum
+$avg
+$max
+$min
+$first
+$last
